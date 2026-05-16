@@ -1,0 +1,38 @@
+<%- include('../partials/header', { title }) %>
+<section class="panel">
+  <h2>Log Box Office Report</h2>
+  <p>Every row enforces referential integrity back to <code>movies</code> and <code>theaters</code>.</p>
+  <%- include('../partials/messages', { flash, errors }) %>
+  <form method="POST" action="/box-office/new" class="form-grid">
+    <label>Movie
+      <select name="movie_id" required>
+        <option value="">Select movie</option>
+        <% movies.forEach(function(movie) { %>
+          <option value="<%= movie.movie_id %>" <%= String(movie.movie_id) === String(old.movie_id) ? 'selected' : '' %>><%= movie.title %></option>
+        <% }); %>
+      </select>
+    </label>
+    <label>Theater
+      <select name="theater_id" required>
+        <option value="">Select theater</option>
+        <% theaters.forEach(function(theater) { %>
+          <option value="<%= theater.theater_id %>" <%= String(theater.theater_id) === String(old.theater_id) ? 'selected' : '' %>><%= theater.name %></option>
+        <% }); %>
+      </select>
+    </label>
+    <label>Report Date
+      <input type="date" name="report_date" value="<%= old.report_date || '' %>" required />
+    </label>
+    <label>Region
+      <input type="text" name="region" value="<%= old.region || '' %>" maxlength="80" required />
+    </label>
+    <label>Collection (USD)
+      <input type="number" name="collection_usd" min="0" step="0.01" value="<%= old.collection_usd || '' %>" required />
+    </label>
+    <label>Notes
+      <textarea name="notes" rows="2" maxlength="255"><%= old.notes || '' %></textarea>
+    </label>
+    <button type="submit">Save Report</button>
+  </form>
+</section>
+<%- include('../partials/footer') %>

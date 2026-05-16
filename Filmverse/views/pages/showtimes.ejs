@@ -1,0 +1,29 @@
+<section class="section">
+  <div class="section-header">
+    <h1 class="section-title">Showtimes</h1>
+    <p class="muted">Upcoming and active screenings across FilmVerse theaters.</p>
+  </div>
+
+  <% if (showtimes && showtimes.length) { %>
+    <ul class="list list-card">
+      <% showtimes.forEach(function(show) { %>
+        <li class="list-card-item">
+          <div>
+            <strong><%= show.title %></strong>
+            <div class="card-meta">
+              <%= show.showdate %> at <%= show.showtime %> • <%= show.theatername %>
+            </div>
+            <div class="card-meta">
+              <span class="chip"><%= show.formattype %></span>
+              <span class="chip">Status: <%= show.status %></span>
+            </div>
+          </div>
+          <div class="price-tag">$<%= show.price %></div>
+        </li>
+      <% }) %>
+    </ul>
+  <% } else { %>
+    <p class="muted">No showtimes scheduled yet.</p>
+  <% } %>
+</section>
+

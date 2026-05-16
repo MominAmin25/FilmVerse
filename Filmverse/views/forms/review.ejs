@@ -1,0 +1,35 @@
+<%- include('../partials/header', { title }) %>
+<section class="panel">
+  <h2>Register Review</h2>
+  <p>Reviews capture the <code>user</code> to <code>movie</code> participation while respecting unique constraints.</p>
+  <%- include('../partials/messages', { flash, errors }) %>
+  <form method="POST" action="/reviews/new" class="form-grid">
+    <label>Movie
+      <select name="movie_id" required>
+        <option value="">Select movie</option>
+        <% movies.forEach(function(movie) { %>
+          <option value="<%= movie.movie_id %>" <%= String(movie.movie_id) === String(old.movie_id) ? 'selected' : '' %>><%= movie.title %></option>
+        <% }); %>
+      </select>
+    </label>
+    <label>User
+      <select name="user_id" required>
+        <option value="">Select reviewer</option>
+        <% users.forEach(function(user) { %>
+          <option value="<%= user.user_id %>" <%= String(user.user_id) === String(old.user_id) ? 'selected' : '' %>><%= user.username %></option>
+        <% }); %>
+      </select>
+    </label>
+    <label>Rating (1-10)
+      <input type="number" name="rating" min="1" max="10" value="<%= old.rating || '' %>" required />
+    </label>
+    <label>Comment
+      <textarea name="comment" rows="3" minlength="10" maxlength="500" required><%= old.comment || '' %></textarea>
+    </label>
+    <label>Review Date
+      <input type="date" name="review_date" value="<%= old.review_date || '' %>" required />
+    </label>
+    <button type="submit">Save Review</button>
+  </form>
+</section>
+<%- include('../partials/footer') %>

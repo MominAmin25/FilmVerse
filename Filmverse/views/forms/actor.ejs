@@ -1,0 +1,30 @@
+<%- include('../partials/header', { title }) %>
+<section class="panel">
+  <h2>Register Actor</h2>
+  <p>Capture actor demographics so the <code>movie_actor_roles</code> link table can enforce casting constraints.</p>
+  <%- include('../partials/messages', { flash, errors }) %>
+  <form method="POST" action="/actors/new" class="form-grid">
+    <label>First Name
+      <input type="text" name="first_name" value="<%= old.first_name || '' %>" required />
+    </label>
+    <label>Last Name
+      <input type="text" name="last_name" value="<%= old.last_name || '' %>" required />
+    </label>
+    <label>Gender
+      <select name="gender" required>
+        <option value="">Select</option>
+        <% ['Female','Male','Non-Binary','Other'].forEach(function(option) { %>
+          <option value="<%= option %>" <%= option === old.gender ? 'selected' : '' %>><%= option %></option>
+        <% }); %>
+      </select>
+    </label>
+    <label>Date of Birth
+      <input type="date" name="dob" value="<%= old.dob || '' %>" required />
+    </label>
+    <label>Nationality
+      <input type="text" name="nationality" value="<%= old.nationality || '' %>" required />
+    </label>
+    <button type="submit">Save Actor</button>
+  </form>
+</section>
+<%- include('../partials/footer') %>

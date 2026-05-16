@@ -1,0 +1,43 @@
+<section class="section">
+  <div class="section-header">
+    <h1 class="section-title">Movies</h1>
+    <form class="filter-bar" method="get" action="/movies">
+      <input type="text" name="q" placeholder="Search by title…" value="<%= q || '' %>" />
+      <button class="btn btn-secondary" type="submit">Search</button>
+    </form>
+  </div>
+
+  <div class="card-grid">
+    <% if (movies && movies.length) { %>
+      <% movies.forEach(function(movie) { %>
+        <article class="card movie-card">
+          <!-- Hover overlay actions -->
+          <div class="card-hover-actions">
+            <a href="/reviews/new?movieid=<%= movie.movieid %>" class="btn btn-secondary">
+              Add Review
+            </a>
+          </div>
+
+          <div class="card-poster placeholder-poster">
+            <span><%= movie.title[0] %></span>
+          </div>
+          <div class="card-body">
+            <h2><a href="/movies/<%= movie.movieid %>"><%= movie.title %></a></h2>
+            <p class="card-meta"><%= movie.releaseyear %> • <%= movie.language %></p>
+            <p class="card-meta">Rating: <%= movie.rating || 'N/A' %>/10</p>
+
+            <% if (movie.genres && movie.genres.length) { %>
+              <div class="chip-row">
+                <% movie.genres.forEach(function(g) { %>
+                  <span class="chip"><%= g %></span>
+                <% }) %>
+              </div>
+            <% } %>
+          </div>
+        </article>
+      <% }) %>
+    <% } else { %>
+      <p class="muted">No movies found yet.</p>
+    <% } %>
+  </div>
+</section>

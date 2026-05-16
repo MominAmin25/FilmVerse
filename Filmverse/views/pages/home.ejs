@@ -1,0 +1,20 @@
+<%- include('../partials/header', { title }) %>
+  <section class="panel">
+    <h2>Insertion Overview</h2>
+    <p>This Express interface focuses exclusively on validated CREATE flows for Deliverable 2.</p>
+    
+  </section>
+  <section class="panel">
+    <h2>Data Entry Shortcuts</h2>
+    <ul class="link-list">
+      <li><a href="/movies/new">Register Movie</a></li>
+      <li><a href="/actors/new">Register Actor</a></li>
+      <li><a href="/users/new">Register Staff/Fan Account</a></li>
+      <li><a href="/reviews/new">Capture Critic Review</a></li>
+      <li><a href="/showtimes/new">Schedule Showtime</a></li>
+      <li><a href="/box-office/new">Log Box Office Collection</a></li>
+    </ul>
+    <p class="note">Each form uses express-validator and mysql2 prepared statements. Failed submissions remain on the
+      form with inline feedback.</p>
+  </section>
+  <%- include('../partials/footer') %>

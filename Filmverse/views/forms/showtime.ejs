@@ -1,0 +1,57 @@
+<%- include('../partials/header', { title }) %>
+<section class="panel">
+  <h2>Schedule Showtime</h2>
+  <p>MySQL enforces the composite unique slot constraint to prevent double-booking a screen.</p>
+  <%- include('../partials/messages', { flash, errors }) %>
+  <form method="POST" action="/showtimes/new" class="form-grid">
+    <label>Movie
+      <select name="movie_id" required>
+        <option value="">Select movie</option>
+        <% movies.forEach(function(movie) { %>
+          <option value="<%= movie.movie_id %>" <%= String(movie.movie_id) === String(old.movie_id) ? 'selected' : '' %>><%= movie.title %></option>
+        <% }); %>
+      </select>
+    </label>
+    <label>Theater
+      <select name="theater_id" required>
+        <option value="">Select theater</option>
+        <% theaters.forEach(function(theater) { %>
+          <option value="<%= theater.theater_id %>" <%= String(theater.theater_id) === String(old.theater_id) ? 'selected' : '' %>><%= theater.name %></option>
+        <% }); %>
+      </select>
+    </label>
+    <label>Scheduled By (optional)
+      <select name="scheduled_by">
+        <option value="">—</option>
+        <% users.forEach(function(user) { %>
+          <option value="<%= user.user_id %>" <%= String(user.user_id) === String(old.scheduled_by) ? 'selected' : '' %>><%= user.username %></option>
+        <% }); %>
+      </select>
+    </label>
+    <label>Show Date
+      <input type="date" name="show_date" value="<%= old.show_date || '' %>" required />
+    </label>
+    <label>Show Time (HH:MM)
+      <input type="time" name="show_time" value="<%= old.show_time || '' %>" required />
+    </label>
+    <label>Price (USD)
+      <input type="number" name="price" min="0" step="0.01" value="<%= old.price || '' %>" required />
+    </label>
+    <label>Format
+      <select name="format_type" required>
+        <% ['2D','3D','IMAX','Dolby'].forEach(function(option) { %>
+          <option value="<%= option %>" <%= option === old.format_type ? 'selected' : '' %>><%= option %></option>
+        <% }); %>
+      </select>
+    </label>
+    <label>Status
+      <select name="status" required>
+        <% ['Scheduled','Cancelled','Completed'].forEach(function(option) { %>
+          <option value="<%= option %>" <%= option === old.status ? 'selected' : '' %>><%= option %></option>
+        <% }); %>
+      </select>
+    </label>
+    <button type="submit">Save Showtime</button>
+  </form>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,64 @@
+<section class="section movie-detail">
+  <% if (!movie) { %>
+    <p class="muted">Movie not found.</p>
+  <% } else { %>
+    <div class="movie-detail-header">
+      <div class="movie-detail-poster placeholder-poster">
+        <span><%= movie.title[0] %></span>
+      </div>
+      <div class="movie-detail-meta">
+        <h1><%= movie.title %></h1>
+        <p class="card-meta">
+          <%= movie.releaseyear %> • <%= movie.language %> •
+          <%= movie.durationminutes %> min
+        </p>
+        <p class="card-meta">
+          Rating: <strong><%= movie.rating || 'N/A' %>/10</strong>
+        </p>
+        <% if (movie.genres && movie.genres.length) { %>
+          <div class="chip-row">
+            <% movie.genres.forEach(function(g) { %>
+              <span class="chip"><%= g %></span>
+            <% }) %>
+          </div>
+        <% } %>
+        <% if (movie.director) { %>
+          <p class="card-meta">Director: <%= movie.director %></p>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="movie-detail-body">
+      <h2>Synopsis</h2>
+      <p><%= movie.description || 'No description available.' %></p>
+
+      <h2>Showtimes</h2>
+      <% if (showtimes && showtimes.length) { %>
+        <ul class="list">
+          <% showtimes.forEach(function(s) { %>
+            <li>
+              <strong><%= s.showdate %></strong> at <%= s.showtime %> •
+              <%= s.theatername %> • <%= s.formattype %> • $<%= s.price %>
+            </li>
+          <% }) %>
+        </ul>
+      <% } else { %>
+        <p class="muted">No scheduled showtimes.</p>
+      <% } %>
+
+      <h2>Reviews</h2>
+      <% if (reviews && reviews.length) { %>
+        <ul class="list">
+          <% reviews.forEach(function(r) { %>
+            <li>
+              <strong><%= r.username %></strong> – <%= r.rating %>/10
+              <div><%= r.comment %></div>
+            </li>
+          <% }) %>
+        </ul>
+      <% } else { %>
+        <p class="muted">No reviews yet.</p>
+      <% } %>
+    </div>
+  <% } %>
+</section>

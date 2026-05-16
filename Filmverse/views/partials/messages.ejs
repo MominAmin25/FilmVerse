@@ -1,0 +1,13 @@
+<% if (flash) { %>
+  <div class="alert alert-<%= flash.type %>"><%= flash.message %></div>
+<% } %>
+<% if (errors && errors.length) { %>
+  <div class="alert alert-error">
+    <strong>Validation issues:</strong>
+    <ul>
+      <% errors.forEach(function(error) { %>
+        <li><%= error.msg %> (<%= error.path %>)</li>
+      <% }); %>
+    </ul>
+  </div>
+<% } %>

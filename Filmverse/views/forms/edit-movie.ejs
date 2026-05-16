@@ -1,0 +1,43 @@
+<%- include('../partials/header', { title }) %>
+    <section class="panel">
+        <h2>Edit Movie</h2>
+        <%- include('../partials/messages', { flash, errors }) %>
+            <form method="POST" action="/movies/<%= movie.movie_id %>/edit" class="form-grid">
+                <label>Title
+                    <input type="text" name="title" value="<%= old.title || movie.title %>" required maxlength="150" />
+                </label>
+                <label>Description
+                    <textarea name="description" rows="3"><%= old.description || movie.description %></textarea>
+                </label>
+                <label>Language
+                    <input type="text" name="language" value="<%= old.language || movie.language %>" required
+                        maxlength="40" />
+                </label>
+                <label>Rating (0-10)
+                    <input type="number" name="rating" min="0" max="10" step="0.1"
+                        value="<%= old.rating || movie.rating %>" />
+                </label>
+                <label>Release Year
+                    <input type="number" name="release_year" min="1980" max="2100"
+                        value="<%= old.release_year || movie.release_year %>" required />
+                </label>
+                <label>Duration (minutes)
+                    <input type="number" name="duration_minutes" min="40" max="240"
+                        value="<%= old.duration_minutes || movie.duration_minutes %>" required />
+                </label>
+                <label>Director
+                    <select name="director_id" required>
+                        <% directors.forEach(function(director) { %>
+                            <option value="<%= director.director_id %>"
+                                <%=String(director.director_id)===String(old.director_id || movie.director_id)
+                                ? 'selected' : '' %>>
+                                <%= director.stage_name %>
+                            </option>
+                            <% }); %>
+                    </select>
+                </label>
+                <button type="submit">Update Movie</button>
+                <a href="/admin" class="btn btn-secondary" style="text-align: center; text-decoration: none;">Cancel</a>
+            </form>
+    </section>
+    <%- include('../partials/footer') %>

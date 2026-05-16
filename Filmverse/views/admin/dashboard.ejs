@@ -1,0 +1,149 @@
+<section class="section admin-dashboard">
+  <h1 class="section-title">Admin Dashboard</h1>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <span class="kpi-label">Movies</span>
+      <span class="kpi-value">
+        <%= stats.movies %>
+      </span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Showtimes</span>
+      <span class="kpi-value">
+        <%= stats.showtimes %>
+      </span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Reviews</span>
+      <span class="kpi-value">
+        <%= stats.reviews %>
+      </span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Users</span>
+      <span class="kpi-value">
+        <%= stats.users %>
+      </span>
+    </div>
+  </div>
+
+  <div class="panel-grid">
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Top Rated Movies</h2>
+      </div>
+      <% if (topRated && topRated.length) { %>
+        <ul class="list">
+          <% topRated.forEach(function(movie) { %>
+            <li>
+              <strong><a href="/movies/<%= movie.movieid %>">
+                  <%= movie.title %>
+                </a></strong>
+              <span class="chip">Avg: <%= movie.avg_rating %>/10</span>
+              <span class="chip">
+                <%= movie.review_count %> reviews
+              </span>
+            </li>
+            <% }) %>
+        </ul>
+        <% } else { %>
+          <p class="muted">No ratings yet.</p>
+          <% } %>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Upcoming Showtimes</h2>
+      </div>
+      <% if (upcomingShowtimes && upcomingShowtimes.length) { %>
+        <ul class="list">
+          <% upcomingShowtimes.forEach(function(show) { %>
+            <li>
+              <strong>
+                <%= show.title %>
+              </strong>
+              <div class="card-meta">
+                <%= show.showdate %> at <%= show.showtime %> — <%= show.theatername %>
+              </div>
+              <span class="chip">Status: <%= show.status %></span>
+            </li>
+            <% }) %>
+        </ul>
+        <% } else { %>
+          <p class="muted">No upcoming showtimes.</p>
+          <% } %>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Recent Reviews</h2>
+      </div>
+      <% if (recentReviews && recentReviews.length) { %>
+        <ul class="list">
+          <% recentReviews.forEach(function(review) { %>
+            <li>
+              <strong>
+                <%= review.title %>
+              </strong> – <%= review.rating %>/10
+                <div class="card-meta">
+                  <%= review.reviewdate %> • <%= review.username %>
+                </div>
+            </li>
+            <% }) %>
+        </ul>
+        <% } else { %>
+          <p class="muted">No reviews yet.</p>
+          <% } %>
+    </section>
+
+    <section class="panel manage-movies" style="grid-column: 1 / -1;">
+      <div class="panel-header">
+        <h2>Manage Movies</h2>
+      </div>
+      <% if (allMovies && allMovies.length) { %>
+        <table class="table" style="margin: 2rem;">
+          <thead style="height: 3rem;">
+            <tr>
+              <th style="text-align: left;">Title</th>
+              <th style="text-align: left;">Year</th>
+              <th style="text-align: center;">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% allMovies.forEach(function(movie) { %>
+              <tr style="margin: 0 2rem; gap: 1rem;">
+                <td style="width: 15rem;">
+                  <%= movie.title %>
+                </td>
+                <td style="width: 5rem;">
+                  <%= movie.release_year %>
+                </td>
+                <td style="text-align: right; display: flex; gap: 0.5rem; justify-content: flex-end;">
+                  <a href="/movies/<%= movie.movie_id %>/edit" style="text-decoration: none; margin: 0 1rem;" class="btn btn-sm btn-secondary">Edit</a>
+                  <form method="POST" action="/movies/<%= movie.movie_id %>/delete" style="display:inline;"
+                    onsubmit="return confirm('Are you sure you want to delete this movie?');">
+                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                  </form>
+                </td>
+              </tr>
+              <% }) %>
+          </tbody>
+        </table>
+        <% } else { %>
+          <p class="muted">No movies found.</p>
+          <% } %>
+    </section>
+  </div>
+
+  <div class="admin-actions">
+    <a href="/movies/new" class="btn btn-primary">Add Movie</a>
+
+    <a href="/actors/new" class="btn btn-secondary">Add Actor</a>
+    <a href="/box-office/new" class="btn btn-secondary">Add Box Office</a>
+
+    <a href="/showtimes/new" class="btn btn-secondary">Schedule Showtime</a>
+    <a href="/users/new" class="btn btn-secondary">Create User</a>
+  </div>
+
+</section>

@@ -1,0 +1,26 @@
+<section class="section">
+  <div class="section-header">
+    <h1 class="section-title">Latest Reviews</h1>
+    <p class="muted">Critics and fans reacting to the current slate.</p>
+  </div>
+
+  <% if (reviews && reviews.length) { %>
+    <ul class="list list-card">
+      <% reviews.forEach(function(review) { %>
+        <li class="list-card-item">
+          <div>
+            <strong><%= review.title %></strong>
+            <div class="card-meta">
+              <%= review.reviewdate %> • <%= review.username %>
+            </div>
+            <div class="card-meta rating">Rating: <%= review.rating %>/10</div>
+            <p><%= review.comment %></p>
+          </div>
+        </li>
+      <% }) %>
+    </ul>
+  <% } else { %>
+    <p class="muted">No reviews submitted yet.</p>
+  <% } %>
+</section>
+

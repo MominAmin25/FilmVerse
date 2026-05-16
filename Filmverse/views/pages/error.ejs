@@ -1,0 +1,10 @@
+<%- include('../partials/header', { title }) %>
+<section class="panel">
+  <h2>Unexpected Error</h2>
+  <p><%= message %></p>
+  <% if (stack) { %>
+    <pre><%= stack %></pre>
+  <% } %>
+  <a href="/" class="button">Return Home</a>
+</section>
+<%- include('../partials/footer') %>

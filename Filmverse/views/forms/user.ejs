@@ -1,0 +1,39 @@
+<%- include('../partials/header', { title }) %>
+<section class="panel">
+  <h2>Register User</h2>
+  <p>Users drive review authorship, showtime scheduling, and admin workflows.</p>
+  <%- include('../partials/messages', { flash, errors }) %>
+  <form method="POST" action="/users/new" class="form-grid">
+    <label>Username
+      <input type="text" name="username" value="<%= old.username || '' %>" minlength="4" maxlength="50" required />
+    </label>
+    <label>Email
+      <input type="email" name="email" value="<%= old.email || '' %>" required />
+    </label>
+    <label>Password (plain text hashed server-side)
+      <input type="password" name="password" minlength="8" required />
+    </label>
+    <label>Role
+      <select name="role" required>
+        <% ['admin','critic','staff','fan'].forEach(function(option) { %>
+          <option value="<%= option %>" <%= option === old.role ? 'selected' : '' %>><%= option %></option>
+        <% }); %>
+      </select>
+    </label>
+    <label>Registration Date
+      <input type="date" name="registration_date" value="<%= old.registration_date || '' %>" required />
+    </label>
+    <label>Assigned Theater (optional)
+      <select name="theater_id">
+        <option value="">—</option>
+        <% theaters.forEach(function(theater) { %>
+          <option value="<%= theater.theater_id %>" <%= String(theater.theater_id) === String(old.theater_id) ? 'selected' : '' %>>
+            <%= theater.name %>
+          </option>
+        <% }); %>
+      </select>
+    </label>
+    <button type="submit">Save User</button>
+  </form>
+</section>
+<%- include('../partials/footer') %>
